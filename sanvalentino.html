@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vuoi essere la mia Valentina?</title>
+
+<style>
+  body {
+    background: linear-gradient(#ffd6e8, #ffeef5);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    color: #d6004c;
+    font-size: clamp(28px, 6vw, 48px);
+    margin-bottom: 30px;
+  }
+
+  #buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  button {
+    padding: 18px 40px;
+    font-size: 22px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  #yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+  }
+
+  #noBtn {
+    background-color: #999;
+    color: white;
+  }
+
+  #message {
+    display: none;
+    font-size: clamp(26px, 6vw, 40px);
+    color: #b3003b;
+    margin-top: 30px;
+  }
+
+  #photo {
+    display: none;
+    margin-top: 25px;
+    width: 80%;
+    max-width: 320px;
+    border-radius: 16px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>💖Vuoi essere la mia Valentina?💖</h1>
+
+<div id="buttons">
+  <button id="yesBtn">Sì 💖</button>
+  <button id="noBtn">No 😒</button>
+</div>
+
+<div id="message"> Ti amo tanto tantissimo molto moltissimo infinito infinitissimo </div>
+
+<img id="photo" src="https://img.freepik.com/premium-photo/cute-monkey-ape-couple-love-with-hearts-3d-render-cartoon-illustration_691560-7292.jpg?w=900" alt="Amore cartone">
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const message = document.getElementById("message");
+  const photo = document.getElementById("photo");
+
+  noBtn.addEventListener("touchstart", moveNo);
+  noBtn.addEventListener("mouseover", moveNo);
+
+  function moveNo() {
+    const x = Math.random() * 120 - 60;
+    const y = Math.random() * 120 - 60;
+    noBtn.style.transform = `translate(${x}px, ${y}px) scale(0.7)`;
+  }
+
+  yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+    photo.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
